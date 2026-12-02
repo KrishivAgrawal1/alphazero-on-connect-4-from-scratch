@@ -99,8 +99,19 @@ def four_in_a_row_diagonal_down_right(board):
 
     return 0
 
-# Step 9 - four_in_a_row_diagonal_up_right (not yet solved)
-# TODO: implement
+# Step 9 - four_in_a_row_diagonal_up_right
+def four_in_a_row_diagonal_up_right(board):
+    rows, cols = board.shape  # (6, 7)
+
+    for r in range(3, rows):       # rows 3, 4, 5
+        for c in range(cols - 3):  # cols 0, 1, 2, 3
+            player = board[r, c]
+            if player != 0 and (
+                player == board[r - 1, c + 1] == board[r - 2, c + 2] == board[r - 3, c + 3]
+            ):
+                return int(player)
+
+    return 0
 
 # Step 10 - check_winner (not yet solved)
 # TODO: implement
