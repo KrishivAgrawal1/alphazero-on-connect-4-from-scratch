@@ -71,8 +71,19 @@ def four_in_a_row_horizontal(board):
                 return 2
     return 0
 
-# Step 7 - four_in_a_row_vertical (not yet solved)
-# TODO: implement
+# Step 7 - four_in_a_row_vertical
+def four_in_a_row_vertical(board):
+    # TODO: scan every column for four consecutive matching non-zero pieces vertically
+    
+    for i in range(3):
+        a = board[i:i+4, :]
+        c = np.count_nonzero(a == 1, axis = 0)
+        if np.any(c == 4):
+            return 1
+        d = np.count_nonzero(a == 2, axis = 0)
+        if np.any(d == 4):
+            return 2
+    return 0
 
 # Step 8 - four_in_a_row_diagonal_down_right (not yet solved)
 # TODO: implement
