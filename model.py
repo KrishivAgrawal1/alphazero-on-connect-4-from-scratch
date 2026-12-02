@@ -42,8 +42,13 @@ def drop_piece(board, column, player):
         y[x, column] = player
         return y
 
-# Step 4 - column_full (not yet solved)
-# TODO: implement
+# Step 4 - column_full
+import numpy as np
+
+def column_full(board, column):
+    """Return True if `column` has no empty rows left."""
+    # TODO: check whether the column can still accept a piece
+    return (-1 == column_top_row(board, column))
 
 # Step 5 - valid_moves (not yet solved)
 # TODO: implement
