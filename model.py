@@ -15,8 +15,21 @@ def make_empty_board():
     
     return np.zeros((6, 7), dtype=int)
 
-# Step 2 - column_top_row (not yet solved)
-# TODO: implement
+# Step 2 - column_top_row
+def column_top_row(board, column):
+    """Return the lowest empty row in `column`, or -1 if the column is full."""
+    # TODO: scan the column from the bottom up and return the first empty row index
+    
+    col = board[:, column]
+    reversed_col = col[::-1]
+
+    if np.any(reversed_col == 0):
+        # Index from the bottom (0 = bottom row)
+        bottom_offset = np.argmax(reversed_col == 0)
+        # Convert back to standard top-down row index
+        return len(col) - 1 - bottom_offset
+    
+    return -1
 
 # Step 3 - drop_piece (not yet solved)
 # TODO: implement
